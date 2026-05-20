@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive drill-down chart explorer — 9 chart types, 3-level hierarchy. Built with Chart.js.">
+  <meta property="og:title"       content="Drill-Down Chart Explorer">
+  <meta property="og:description" content="9 chart types with Year → Quarter → Month drill-down navigation.">
+  <meta property="og:type"        content="website">
+
+  <title>Drill-Down Chart Explorer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Chart.js (CDN — no build step needed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+
+  <!-- App scripts (order matters) -->
+  <script src="js/data.js"   defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js"    defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Ambient decoration -->
+  <div class="dot-grid"  aria-hidden="true"></div>
+  <div class="glow-tl"   aria-hidden="true"></div>
+  <div class="glow-br"   aria-hidden="true"></div>
+
+  <div class="page">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header class="site-header">
+      <div class="logo">DRILL<em>///</em>VIZ</div>
+      <div class="header-meta">
+        9 Chart Types &nbsp;·&nbsp; 3-Level Drill-Down<br>
+        Click any bar or segment — or use the buttons below
+      </div>
+    </header>
+
+    <!-- ── Hero ───────────────────────────────────────────── -->
+    <section class="hero">
+      <h1>Interactive <em>Drill-Down</em><br>Chart Explorer</h1>
+      <p>
+        9 chart types sharing the same hierarchical dataset.
+        Navigate from <strong>Year</strong> overviews down through
+        <strong>Quarterly</strong> and <strong>Monthly</strong> detail —
+        independently per chart, via click or button.
+      </p>
+    </section>
+
+    <!-- ── Level legend ───────────────────────────────────── -->
+    <div class="level-legend" role="note" aria-label="Level colour guide">
+      <div class="level-badge">
+        <div class="level-dot l0" aria-hidden="true"></div>
+        Level 0 — Year Overview
+      </div>
+      <div class="level-badge">
+        <div class="level-dot l1" aria-hidden="true"></div>
+        Level 1 — Quarterly Breakdown
+      </div>
+      <div class="level-badge">
+        <div class="level-dot l2" aria-hidden="true"></div>
+        Level 2 — Monthly Detail
+      </div>
+    </div>
+
+    <!-- ── Charts grid (populated by app.js) ─────────────── -->
+    <main id="chartsGrid" class="charts-grid" aria-label="Chart dashboard"></main>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer class="site-footer">
+      <span>
+        Sample data: Annual revenue ($M) across Software · Hardware · Services
+        &nbsp;·&nbsp; 2021–2023
+      </span>
+      <span>
+        Built with
+        <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>
+        &nbsp;·&nbsp;
+        <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+      </span>
+    </footer>
+
+  </div><!-- /.page -->
+
+</body>
+</html>

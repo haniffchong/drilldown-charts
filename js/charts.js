@@ -73,8 +73,11 @@ const legendConfig = {
   },
 };
 
-/* ---- Base options (cartesian charts) ---------------------- */
-function baseOptions(level, extraScales = {}) {
+/* ---- Base options (cartesian charts) ----------------------
+   isHorizontal: true for bar charts with indexAxis:'y',
+   where the numeric value is in ctx.parsed.x, not ctx.parsed.y
+   ------------------------------------------------------------ */
+function baseOptions(level, extraScales = {}, isHorizontal = false) {
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -82,7 +85,8 @@ function baseOptions(level, extraScales = {}) {
     plugins: {
       legend: legendConfig,
       tooltip: tooltipConfig(ctx => {
-        const v = ctx.parsed.y ?? ctx.parsed.x ?? ctx.parsed;
+        // Horizontal bars: value is on the x-axis; vertical: y-axis
+        const v = isHorizontal ? ctx.parsed.x : ctx.parsed.y;
         return ` $${v}M`;
       }),
     },
@@ -196,7 +200,7 @@ function buildChartConfig(type, chartData, level) {
             borderRadius: 3,
           }],
         },
-        options: { ...baseOptions(level), indexAxis: 'y' },
+        options: { ...baseOptions(level, {}, true), indexAxis: 'y' },
       };
 
     /* ---- Bar Stacked (horizontal) ------------------------ */
@@ -215,7 +219,7 @@ function buildChartConfig(type, chartData, level) {
           })),
         },
         options: {
-          ...baseOptions(level),
+          ...baseOptions(level, {}, true),
           indexAxis: 'y',
           scales: {
             x: { stacked: true, ...axisStyle() },
